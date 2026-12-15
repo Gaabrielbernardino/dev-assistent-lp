@@ -34,6 +34,25 @@ body {
   animation: fade-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* ---------- seções: revelar ao rolar ---------- */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal-shown {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ---------- mascote ---------- */
 
 /* a base da imagem "espiando" é a linha da dobra: nada aparece abaixo da borda da hero.

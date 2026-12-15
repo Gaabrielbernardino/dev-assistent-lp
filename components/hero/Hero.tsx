@@ -3,10 +3,13 @@ import { Mascot } from "./Mascot";
 import { ParticleField } from "./ParticleField";
 
 const NAV = ["Produto", "Preços", "Blog", "Docs"];
-const GITHUB_URL = "https://github.com/Gaabrielbernardino/dev-assistent";
-/** instalador Windows anexado à release (nome definido em apps/desktop/electron-builder.yml) */
-const RELEASE_VERSION = "0.0.2";
-const WINDOWS_DOWNLOAD_URL = `${GITHUB_URL}/releases/download/v${RELEASE_VERSION}/Dev-Assistant-Setup-${RELEASE_VERSION}.exe`;
+export const GITHUB_URL = "https://github.com/Gaabrielbernardino/dev-assistent";
+/** instaladores anexados à release (nomes definidos em apps/desktop/electron-builder.yml) */
+const RELEASE_VERSION = "0.0.4";
+const RELEASE_BASE_URL = `${GITHUB_URL}/releases/download/v${RELEASE_VERSION}`;
+export const WINDOWS_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Dev-Assistant-Setup-${RELEASE_VERSION}.exe`;
+export const MAC_ARM64_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Dev-Assistant-${RELEASE_VERSION}-mac-arm64.dmg`;
+export const MAC_X64_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Dev-Assistant-${RELEASE_VERSION}-mac-x64.dmg`;
 const GITHUB_API_URL = "https://api.github.com/repos/Gaabrielbernardino/dev-assistent";
 
 /** estrelas do repositório; cache de 1h (API sem token = 60 req/h). Em falha, o botão aparece sem contador. */
@@ -42,6 +45,14 @@ function WindowsIcon() {
   return (
     <svg viewBox="0 0 16 16" className="size-4" aria-hidden fill="currentColor">
       <path d="M0 2.2 6.5 1.3v6.3H0V2.2Zm7.3-1L16 0v7.6H7.3V1.2ZM0 8.4h6.5v6.3L0 13.8V8.4Zm7.3 0H16V16l-8.7-1.2V8.4Z" />
+    </svg>
+  );
+}
+
+function AppleIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-4" aria-hidden fill="currentColor">
+      <path d="M11.18 8.5c-.02-1.83 1.5-2.71 1.57-2.75-.86-1.25-2.19-1.42-2.66-1.44-1.13-.11-2.2.66-2.77.66-.57 0-1.46-.65-2.4-.63-1.23.02-2.37.72-3 1.82-1.28 2.22-.33 5.5.92 7.3.61.88 1.34 1.87 2.3 1.83.92-.04 1.27-.6 2.39-.6 1.11 0 1.43.6 2.4.58 1-.02 1.62-.9 2.22-1.78.7-1.02.99-2.01 1.01-2.06-.02-.01-1.93-.74-1.95-2.93ZM9.35 3.12c.51-.62.85-1.47.76-2.32-.73.03-1.62.49-2.14 1.1-.47.54-.88 1.41-.77 2.24.82.06 1.64-.41 2.15-1.02Z" />
     </svg>
   );
 }
@@ -82,7 +93,7 @@ async function Navbar() {
         {NAV.map((item) => (
           <a
             key={item}
-            href="#"
+            href={item === "Produto" ? "#produto" : "#"}
             className="rounded-full px-4 py-2 text-[15px] text-ink-soft transition-colors hover:bg-mist hover:text-ink"
           >
             {item}
@@ -163,7 +174,7 @@ export function Hero() {
           executa, revisa e só pede o seu aval quando importa.
         </p>
 
-        <div className="fade-up mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "0.45s" }}>
+        <div className="fade-up mt-8 flex flex-wrap items-start justify-center gap-3" style={{ animationDelay: "0.45s" }}>
           <DownloadLink
             href={WINDOWS_DOWNLOAD_URL}
             className="inline-flex h-12 items-center gap-2.5 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-[0_8px_24px_-8px_rgba(18,19,23,0.5)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
@@ -171,6 +182,24 @@ export function Hero() {
             <WindowsIcon />
             Baixar para Windows
           </DownloadLink>
+          <div className="flex flex-col items-center gap-2">
+            <DownloadLink
+              href={MAC_ARM64_DOWNLOAD_URL}
+              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-[0_8px_24px_-8px_rgba(18,19,23,0.5)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            >
+              <AppleIcon />
+              Mac (Apple Silicon)
+            </DownloadLink>
+            <p className="text-xs text-ink-soft">
+              Mac Intel?{" "}
+              <DownloadLink
+                href={MAC_X64_DOWNLOAD_URL}
+                className="underline underline-offset-4 decoration-ink/40 transition-colors hover:text-ink hover:decoration-ink"
+              >
+                Baixe a versão x64
+              </DownloadLink>
+            </p>
+          </div>
           <a
             href={GITHUB_URL}
             target="_blank"
