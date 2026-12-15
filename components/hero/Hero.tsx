@@ -1,0 +1,155 @@
+import { DownloadLink } from "./DownloadLink";
+import { Mascot } from "./Mascot";
+import { ParticleField } from "./ParticleField";
+
+const NAV = ["Produto", "Preços", "Blog", "Docs"];
+const GITHUB_URL = "https://github.com/Gaabrielbernardino/dev-assistent";
+/** instalador Windows anexado à release (nome definido em apps/desktop/electron-builder.yml) */
+const RELEASE_VERSION = "0.0.2";
+const WINDOWS_DOWNLOAD_URL = `${GITHUB_URL}/releases/download/v${RELEASE_VERSION}/Dev-Assistant-Setup-${RELEASE_VERSION}.exe`;
+
+function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden>
+      <path d="M16 3c1.4 0 2-1.6 3-2 .2 1.4-.2 2.5-.8 3.2C24.6 5.4 30 11 30 18.5 30 25 24 29 16 29S2 25 2 18.5C2 10.8 8.3 3 16 3Z" fill="#121317" />
+      <ellipse cx="16" cy="18" rx="9.5" ry="6.6" fill="#24262b" />
+      <ellipse cx="12.4" cy="18" rx="1.9" ry="2.5" fill="#fff" />
+      <ellipse cx="19.6" cy="18" rx="1.9" ry="2.5" fill="#fff" />
+    </svg>
+  );
+}
+
+function WindowsIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-4" aria-hidden fill="currentColor">
+      <path d="M0 2.2 6.5 1.3v6.3H0V2.2Zm7.3-1L16 0v7.6H7.3V1.2ZM0 8.4h6.5v6.3L0 13.8V8.4Zm7.3 0H16V16l-8.7-1.2V8.4Z" />
+    </svg>
+  );
+}
+
+function GitHubIcon({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} aria-hidden fill="currentColor">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+    </svg>
+  );
+}
+
+function ForkIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden fill="currentColor">
+      <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+    </svg>
+  );
+}
+
+function Navbar() {
+  return (
+    <header className="relative z-30 mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-5 md:px-8">
+      <a href="#" className="flex items-center gap-2.5 text-[17px] font-medium tracking-tight">
+        <LogoMark className="size-7" />
+        Dev Assistant
+      </a>
+      <nav className="hidden items-center gap-1 md:flex">
+        {NAV.map((item) => (
+          <a
+            key={item}
+            href="#"
+            className="rounded-full px-4 py-2 text-[15px] text-ink-soft transition-colors hover:bg-mist hover:text-ink"
+          >
+            {item}
+          </a>
+        ))}
+      </nav>
+      <div className="flex items-center gap-2">
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Dev Assistant no GitHub"
+          className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-ink-soft transition-colors hover:bg-mist hover:text-ink sm:px-4"
+        >
+          <GitHubIcon className="size-[18px]" />
+          <span className="hidden sm:inline">GitHub</span>
+        </a>
+        <DownloadLink
+          href={WINDOWS_DOWNLOAD_URL}
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-medium text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
+        >
+          Baixar
+          <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M8 2v9m0 0 3.5-3.5M8 11 4.5 7.5M2.5 14h11" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </DownloadLink>
+      </div>
+    </header>
+  );
+}
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[max(100svh,640px)] flex-col overflow-hidden bg-white">
+      {/* brilho suave no fundo */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(60% 45% at 50% 100%, rgba(83,109,254,0.10), transparent 70%), radial-gradient(40% 35% at 15% 85%, rgba(52,168,255,0.08), transparent 70%), radial-gradient(40% 35% at 85% 85%, rgba(124,77,255,0.08), transparent 70%)",
+        }}
+      />
+      <ParticleField className="absolute inset-0 -z-10 h-full w-full" />
+
+      <Navbar />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-[clamp(32px,7vh,96px)] text-center">
+        <div className="fade-up flex items-center gap-2.5 text-lg font-medium text-ink-soft" style={{ animationDelay: "0.05s" }}>
+          <LogoMark className="size-7" />
+          Dev Assistant
+        </div>
+
+        <h1
+          className="fade-up mt-5 text-[clamp(2.4rem,5.4vw,4.75rem)] font-medium leading-[1.04] tracking-[-0.035em] text-balance"
+          style={{ animationDelay: "0.15s" }}
+        >
+          Você decide.
+          <br />
+          Seus agentes entregam.
+        </h1>
+
+        <p
+          className="fade-up mt-5 max-w-xl text-[clamp(1rem,1.4vw,1.2rem)] leading-relaxed text-ink-soft text-pretty"
+          style={{ animationDelay: "0.3s" }}
+        >
+          Uma só central de comando para orquestrar Claude Code, Codex, Cursor e Antigravity em todos os seus projetos — planeja,
+          executa, revisa e só pede o seu aval quando importa.
+        </p>
+
+        <div className="fade-up mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "0.45s" }}>
+          <DownloadLink
+            href={WINDOWS_DOWNLOAD_URL}
+            className="inline-flex h-12 items-center gap-2.5 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-[0_8px_24px_-8px_rgba(18,19,23,0.5)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+          >
+            <WindowsIcon />
+            Baixar para Windows
+          </DownloadLink>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center gap-2.5 rounded-full border border-ink/15 bg-white/70 px-6 text-[15px] font-medium text-ink backdrop-blur transition-colors hover:border-ink/30 hover:bg-white"
+          >
+            <GitHubIcon />
+            Fork no GitHub
+            <ForkIcon />
+          </a>
+        </div>
+      </div>
+
+      {/* mascote espiando por cima da dobra: a base da imagem (corte reto) é a borda inferior da hero */}
+      <div className="absolute bottom-0 left-1/2 z-20 w-[clamp(220px,min(31vw,44vh),450px)] -translate-x-1/2">
+        <Mascot />
+      </div>
+    </section>
+  );
+}

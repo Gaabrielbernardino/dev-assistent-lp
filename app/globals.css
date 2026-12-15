@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #121317;
+  --color-ink-soft: #45474d;
+  --color-mist: #f1f3f4;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* ---------- hero: entrada do texto ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- mascote ---------- */
+
+/* a base da imagem "espiando" é a linha da dobra: nada aparece abaixo da borda da hero.
+   Nenhuma animação do corpo gira nem levanta essa base — só escala a partir dela. */
+.mascot-stage {
+  clip-path: inset(-220% -70% 0 -70%);
+}
+
+/* sobe por trás da borda ao carregar (sem passar do ponto: a base não descola) */
+@keyframes mascot-rise {
+  0% {
+    transform: translateY(104%);
+  }
+  68% {
+    transform: translateY(0) scale(0.97, 1.04);
+  }
+  84% {
+    transform: translateY(0) scale(1.015, 0.985);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+.mascot-rise {
+  transform-origin: 50% 100%;
+  animation: mascot-rise 1.15s cubic-bezier(0.3, 0.7, 0.3, 1) 0.35s both;
+}
+
+/* respiração */
+@keyframes mascot-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(0.992, 1.018);
+  }
+}
+.mascot-breathe {
+  transform-origin: 50% 100%;
+  animation: mascot-breathe 3.4s ease-in-out infinite;
+}
+.mascot-sleepy .mascot-breathe {
+  animation-duration: 5.2s;
+}
+
+/* abaixa atrás da borda (durante o pulo) e volta sem passar da dobra */
+.mascot-duck {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mascot-duck[data-ducking="true"] {
+  transform: translateY(104%);
+  transition: transform 0.16s ease-in;
+}
+
+/* pulo com bracinhos pra cima */
+@keyframes mascot-jump {
+  0% {
+    transform: translateY(102%) scale(1, 1);
+  }
+  28% {
+    transform: translateY(-30%) scale(0.95, 1.06);
+  }
+  46% {
+    transform: translateY(-42%) scale(1.02, 0.98);
+  }
+  62% {
+    transform: translateY(-36%) scale(1, 1);
+  }
+  100% {
+    transform: translateY(102%) scale(1.04, 0.95);
+  }
+}
+.mascot-jump {
+  transform-origin: 50% 100%;
+  animation: mascot-jump 1.05s cubic-bezier(0.33, 0, 0.4, 1) both;
+}
+
+/* hover: "boing" de alegria — estica e achata presa na dobra */
+@keyframes mascot-hop {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(0.96, 1.06);
+  }
+  65% {
+    transform: scale(1.025, 0.975);
+  }
+}
+.mascot-hop {
+  transform-origin: 50% 100%;
+  animation: mascot-hop 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+/* olho cutucado: tremidinha lateral (sem girar) */
+@keyframes mascot-wince {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-1.2%);
+  }
+  45% {
+    transform: translateX(1.2%);
+  }
+  70% {
+    transform: translateX(-0.6%);
+  }
+}
+.mascot-wince {
+  animation: mascot-wince 0.45s ease-in-out;
+}
+
+/* faíscas do pulo */
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(calc(var(--rot) + 120deg))
+      scale(1);
+  }
+}
+.spark {
+  animation: spark 0.9s cubic-bezier(0.15, 0.7, 0.3, 1) var(--delay) both;
+}
+
+/* zzz quando cochila */
+@keyframes zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(28px, -70px) scale(1.25);
+  }
+}
+.zzz {
+  animation: zzz 2.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .mascot-rise,
+  .mascot-breathe,
+  .mascot-hop,
+  .mascot-wince,
+  .zzz {
+    animation: none !important;
+  }
+}
