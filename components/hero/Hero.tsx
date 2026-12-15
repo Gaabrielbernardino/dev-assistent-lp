@@ -7,6 +7,25 @@ const GITHUB_URL = "https://github.com/Gaabrielbernardino/dev-assistent";
 /** instalador Windows anexado à release (nome definido em apps/desktop/electron-builder.yml) */
 const RELEASE_VERSION = "0.0.2";
 const WINDOWS_DOWNLOAD_URL = `${GITHUB_URL}/releases/download/v${RELEASE_VERSION}/Dev-Assistant-Setup-${RELEASE_VERSION}.exe`;
+const GITHUB_API_URL = "https://api.github.com/repos/Gaabrielbernardino/dev-assistent";
+
+/** estrelas do repositório; cache de 1h (API sem token = 60 req/h). Em falha, o botão aparece sem contador. */
+async function getGitHubStars(): Promise<number | null> {
+  try {
+    const res = await fetch(GITHUB_API_URL, {
+      headers: { Accept: "application/vnd.github+json" },
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return null;
+    const data: { stargazers_count?: unknown } = await res.json();
+    return typeof data.stargazers_count === "number" ? data.stargazers_count : null;
+  } catch {
+    return null;
+  }
+}
+
+const formatStars = (n: number) =>
+  new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n).toLowerCase();
 
 function LogoMark({ className = "" }: { className?: string }) {
   return (
@@ -43,7 +62,16 @@ function ForkIcon() {
   );
 }
 
-function Navbar() {
+function StarIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden fill="currentColor">
+      <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+    </svg>
+  );
+}
+
+async function Navbar() {
+  const stars = await getGitHubStars();
   return (
     <header className="relative z-30 mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-5 md:px-8">
       <a href="#" className="flex items-center gap-2.5 text-[17px] font-medium tracking-tight">
@@ -66,11 +94,21 @@ function Navbar() {
           href={GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Dev Assistant no GitHub"
+          aria-label={
+            stars === null
+              ? "Dev Assistant no GitHub"
+              : `Dev Assistant no GitHub — ${stars} ${stars === 1 ? "estrela" : "estrelas"}`
+          }
           className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-ink-soft transition-colors hover:bg-mist hover:text-ink sm:px-4"
         >
           <GitHubIcon className="size-[18px]" />
           <span className="hidden sm:inline">GitHub</span>
+          {stars !== null && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-ink/10 bg-white/70 px-2 py-0.5 text-[13px] tabular-nums text-ink">
+              <StarIcon />
+              {formatStars(stars)}
+            </span>
+          )}
         </a>
         <DownloadLink
           href={WINDOWS_DOWNLOAD_URL}
