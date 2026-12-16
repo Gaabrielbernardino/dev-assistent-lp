@@ -157,7 +157,7 @@ export function Hero() {
         </div>
 
         <h1
-          className="fade-up mt-5 text-[clamp(2.4rem,5.4vw,4.75rem)] font-medium sm:whitespace-nowrap leading-[1.04] tracking-[-0.035em] text-balance"
+          className="fade-up mt-5 text-[clamp(1.4rem,min(calc((100vw-3rem)/11.5),max(5.4vw,2.4rem)),4.75rem)] font-medium whitespace-nowrap leading-[1.04] tracking-[-0.035em] text-balance"
           style={{ animationDelay: "0.15s" }}
         >
           Você decide.
