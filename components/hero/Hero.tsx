@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { DownloadLink } from "./DownloadLink";
+import { DownloadMenu } from "./DownloadMenu";
 import { Mascot } from "./Mascot";
 import { ParticleField } from "./ParticleField";
 
@@ -121,15 +123,13 @@ async function Navbar() {
             </span>
           )}
         </a>
-        <DownloadLink
-          href={WINDOWS_DOWNLOAD_URL}
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-medium text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
-        >
-          Baixar
-          <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M8 2v9m0 0 3.5-3.5M8 11 4.5 7.5M2.5 14h11" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </DownloadLink>
+        <DownloadMenu
+          options={[
+            { label: "Windows", hint: "Instalador .exe", href: WINDOWS_DOWNLOAD_URL, icon: <WindowsIcon /> },
+            { label: "Mac (Apple Silicon)", hint: "M1, M2, M3 e M4 · .dmg", href: MAC_ARM64_DOWNLOAD_URL, icon: <AppleIcon /> },
+            { label: "Mac (Intel)", hint: "Versão x64 · .dmg", href: MAC_X64_DOWNLOAD_URL, icon: <AppleIcon /> },
+          ]}
+        />
       </div>
     </header>
   );
@@ -137,7 +137,10 @@ async function Navbar() {
 
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[max(100svh,640px)] flex-col overflow-hidden bg-white">
+    <section
+      className="relative isolate flex min-h-[max(100svh,640px)] flex-col overflow-hidden bg-white"
+      style={{ "--mascot-w": "clamp(220px, min(31vw, 44vh), 450px)" } as CSSProperties}
+    >
       {/* brilho suave no fundo */}
       <div
         aria-hidden
@@ -151,7 +154,8 @@ export function Hero() {
 
       <Navbar />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-[clamp(32px,7vh,96px)] text-center">
+      {/* pb reserva a altura do mascote (proporção 1100x579): se o conteúdo crescer (ex.: barra do navegador no mobile), ele não cobre os botões */}
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 pb-[calc(var(--mascot-w)*0.53+16px)] pt-[clamp(32px,7vh,96px)] text-center">
         <div className="fade-up flex items-center gap-2.5 text-lg font-medium text-ink-soft" style={{ animationDelay: "0.05s" }}>
           <LogoMark className="size-7" />
           Dev Assistant
@@ -214,7 +218,7 @@ export function Hero() {
       </div>
 
       {/* mascote espiando por cima da dobra: a base da imagem (corte reto) é a borda inferior da hero */}
-      <div className="absolute bottom-0 left-1/2 z-20 w-[clamp(220px,min(31vw,44vh),450px)] -translate-x-1/2">
+      <div className="absolute bottom-0 left-1/2 z-20 w-[var(--mascot-w)] -translate-x-1/2">
         <Mascot />
       </div>
     </section>
