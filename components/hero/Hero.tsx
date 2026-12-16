@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { DownloadLink } from "./DownloadLink";
 import { DownloadMenu } from "./DownloadMenu";
 import { Mascot } from "./Mascot";
@@ -137,10 +136,7 @@ async function Navbar() {
 
 export function Hero() {
   return (
-    <section
-      className="relative isolate flex min-h-[max(100svh,640px)] flex-col overflow-hidden bg-white"
-      style={{ "--mascot-w": "clamp(220px, min(31vw, 44vh), 450px)" } as CSSProperties}
-    >
+    <section className="relative isolate flex min-h-[max(100svh,640px)] flex-col overflow-hidden bg-white">
       {/* brilho suave no fundo */}
       <div
         aria-hidden
@@ -154,15 +150,14 @@ export function Hero() {
 
       <Navbar />
 
-      {/* pb reserva a altura do mascote (proporção 1100x579): se o conteúdo crescer (ex.: barra do navegador no mobile), ele não cobre os botões */}
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 pb-[calc(var(--mascot-w)*0.53+16px)] pt-[clamp(32px,7vh,96px)] text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-[clamp(32px,7vh,96px)] text-center">
         <div className="fade-up flex items-center gap-2.5 text-lg font-medium text-ink-soft" style={{ animationDelay: "0.05s" }}>
           <LogoMark className="size-7" />
           Dev Assistant
         </div>
 
         <h1
-          className="fade-up mt-5 text-[clamp(2.4rem,5.4vw,4.75rem)] font-medium leading-[1.04] tracking-[-0.035em] text-balance"
+          className="fade-up mt-5 text-[clamp(2.4rem,5.4vw,4.75rem)] font-medium sm:whitespace-nowrap leading-[1.04] tracking-[-0.035em] text-balance"
           style={{ animationDelay: "0.15s" }}
         >
           Você decide.
@@ -179,30 +174,34 @@ export function Hero() {
         </p>
 
         <div className="fade-up mt-8 flex flex-wrap items-start justify-center gap-3" style={{ animationDelay: "0.45s" }}>
-          <DownloadLink
-            href={WINDOWS_DOWNLOAD_URL}
-            className="inline-flex h-12 items-center gap-2.5 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-[0_8px_24px_-8px_rgba(18,19,23,0.5)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
-          >
-            <WindowsIcon />
-            Baixar para Windows
-          </DownloadLink>
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex items-start justify-center gap-2 sm:gap-3">
             <DownloadLink
-              href={MAC_ARM64_DOWNLOAD_URL}
-              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-[0_8px_24px_-8px_rgba(18,19,23,0.5)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+              href={WINDOWS_DOWNLOAD_URL}
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[13px] font-medium text-white sm:h-12 sm:gap-2.5 sm:px-6 sm:text-[15px] shadow-[0_8px_24px_-8px_rgba(18,19,23,0.5)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
             >
-              <AppleIcon />
-              Mac (Apple Silicon)
+              <WindowsIcon />
+              <span>
+                <span className="hidden sm:inline">Baixar para </span>Windows
+              </span>
             </DownloadLink>
-            <p className="text-xs text-ink-soft">
-              Mac Intel?{" "}
+            <div className="flex flex-col items-center gap-2">
               <DownloadLink
-                href={MAC_X64_DOWNLOAD_URL}
-                className="underline underline-offset-4 decoration-ink/40 transition-colors hover:text-ink hover:decoration-ink"
+                href={MAC_ARM64_DOWNLOAD_URL}
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[13px] font-medium text-white sm:h-12 sm:gap-2.5 sm:px-6 sm:text-[15px] shadow-[0_8px_24px_-8px_rgba(18,19,23,0.5)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
               >
-                Baixe a versão x64
+                <AppleIcon />
+                Mac (Apple Silicon)
               </DownloadLink>
-            </p>
+              <p className="text-xs text-ink-soft">
+                Mac Intel?{" "}
+                <DownloadLink
+                  href={MAC_X64_DOWNLOAD_URL}
+                  className="underline underline-offset-4 decoration-ink/40 transition-colors hover:text-ink hover:decoration-ink"
+                >
+                  Baixe a versão x64
+                </DownloadLink>
+              </p>
+            </div>
           </div>
           <a
             href={GITHUB_URL}
@@ -218,7 +217,7 @@ export function Hero() {
       </div>
 
       {/* mascote espiando por cima da dobra: a base da imagem (corte reto) é a borda inferior da hero */}
-      <div className="absolute bottom-0 left-1/2 z-20 w-[var(--mascot-w)] -translate-x-1/2">
+      <div className="absolute bottom-0 left-1/2 z-20 w-[clamp(220px,min(31vw,44vh),450px)] -translate-x-1/2">
         <Mascot />
       </div>
     </section>
