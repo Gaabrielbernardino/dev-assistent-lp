@@ -6,7 +6,7 @@ import { ParticleField } from "./ParticleField";
 const NAV = ["Produto", "Preços", "Blog", "Docs"];
 export const GITHUB_URL = "https://github.com/Gaabrielbernardino/dev-assistent";
 /** instaladores anexados à release (nomes definidos em apps/desktop/electron-builder.yml) */
-const RELEASE_VERSION = "0.0.4";
+const RELEASE_VERSION = "0.0.9";
 const RELEASE_BASE_URL = `${GITHUB_URL}/releases/download/v${RELEASE_VERSION}`;
 export const WINDOWS_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Dev-Assistant-Setup-${RELEASE_VERSION}.exe`;
 export const MAC_ARM64_DOWNLOAD_URL = `${RELEASE_BASE_URL}/Dev-Assistant-${RELEASE_VERSION}-mac-arm64.dmg`;
